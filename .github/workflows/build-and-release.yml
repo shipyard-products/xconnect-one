@@ -263,4 +263,11 @@ jobs:
           OSS_BUCKET: ${{ steps.vault.outputs.OSS_BUCKET }}
           OSS_ENDPOINT: ${{ steps.vault.outputs.OSS_ENDPOINT }}
           DISPATCH_TOKEN: ${{ steps.vault.outputs.DISPATCH_TOKEN }}
-        run: ./scripts/ci/sync_release_mirrors.sh xconnect-one "${{ needs.prepare-metadata.outputs.release_tag }}" dist latest
+        run: |
+          RELEASE_TAG="${{ needs.prepare-metadata.outputs.release_tag }}"
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            CHANNEL="latest"
+          else
+            CHANNEL="stable"
+          fi
+          ./scripts/ci/sync_release_mirrors.sh xconnect-one "$RELEASE_TAG" dist "$CHANNEL"
