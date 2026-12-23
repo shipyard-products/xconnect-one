@@ -10,6 +10,10 @@ on:
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - "**.md"
+      - "LICENSE*"
+      - ".github/workflows/weekly-static-audit.yml"
   workflow_dispatch:
     inputs:
       verify_vault_only:
